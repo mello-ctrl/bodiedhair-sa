@@ -123,7 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 { name: 'Signature Wig', link: 'product.html?id=7' },
                 { name: 'Bodied Sleek', link: 'product.html?id=8' },
                 { name: 'Waterwave', link: 'product.html?id=9' },
-                { name: 'Nobuhle', link: 'product.html?id=10' }
+                { name: 'Nobuhle', link: 'product.html?id=10' },
+                { name: 'Nina Wig', link: 'product.html?id=11' }
             ];
 
             const filtered = items.filter(i => i.name.toLowerCase().includes(query));
