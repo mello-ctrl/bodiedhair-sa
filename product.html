@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wig Details | Bodiedhair.sa</title>
+    <link rel="icon" type="image/jpeg" href="images/Bodiedhair.sa logo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="images/Bodiedhair.sa logo.jpeg" alt="Bodiedhair.sa Logo" class="nav-logo-small">
+            </a>
+        </div>
+        <div class="header-right-actions">
+            <button class="search-icon-btn" aria-label="Search" style="background: none; border: 1px solid var(--soft-black); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--soft-black);">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+    </header>
+
+    <nav class="side-menu" id="sideMenu">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <ul>
+            <li><a href="index.html">Shop Wigs</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="returns.html">Returns &amp; Exchanges</a></li>
+            <li><a href="privacy.html">Privacy &amp; Terms</a></li>
+        </ul>
+    </nav>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <main style="max-width: 1200px; margin: 0 auto; padding: 140px 24px 80px 24px;">
+        <div style="margin-bottom: 24px;">
+            <a href="index.html" style="text-decoration: none; color: var(--soft-black); font-size: 0.9rem;">&larr; Back to Shop Wigs</a>
+        </div>
+
+        <div id="productContainer" style="display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start;">
+            <!-- Gallery / Media Column -->
+            <div style="flex: 1; min-width: 280px; max-width: 520px;">
+                <div style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(195, 170, 145, 0.25); background: var(--white); margin-bottom: 14px;">
+                    <img id="mainProductImg" src="" alt="" style="width: 100%; height: 440px; object-fit: cover; object-position: top center; display: block;">
+                </div>
+                <div id="thumbStrip" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;"></div>
+                <div id="videoContainer"></div>
+            </div>
+
+            <!-- Details & Checkout Column -->
+            <div style="flex: 1; min-width: 280px;">
+                <span id="hairTypeBadge" class="section-subtitle"></span>
+                <h1 id="productTitle" class="page-title" style="font-size: 2.6rem; margin: 6px 0 12px 0;"></h1>
+                <p id="displayPrice" style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--soft-black); margin-bottom: 16px;"></p>
+                <p id="productDescription" style="font-size: 0.98rem; color: rgba(36, 33, 31, 0.85); margin-bottom: 24px;"></p>
+
+                <div style="display: grid; gap: 16px; max-width: 460px;">
+                    <div>
+                        <label for="tierSelect" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">Lace &amp; Option Tier:</label>
+                        <select id="tierSelect" onchange="updateProductPricing()" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--taupe-accent); background: var(--white); font-size: 0.95rem;"></select>
+                    </div>
+
+                    <div>
+                        <label for="partingSelect" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">Parting Style:</label>
+                        <select id="partingSelect" onchange="updateProductPricing()" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--taupe-accent); background: var(--white); font-size: 0.95rem;"></select>
+                    </div>
+
+                    <div>
+                        <label for="sizeSelect" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">Wig Size:</label>
+                        <select id="sizeSelect" onchange="updateProductPricing()" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--taupe-accent); background: var(--white); font-size: 0.95rem;"></select>
+                    </div>
+
+                    <div>
+                        <label for="paymentOption" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">Payment Option (Yoco):</label>
+                        <select id="paymentOption" onchange="updateProductPricing()" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--taupe-accent); background: var(--white); font-size: 0.95rem;">
+                            <option value="full">Pay Full Amount (100%)</option>
+                            <option value="laybuy">50% Laybuy Deposit (Pay 50% Now)</option>
+                        </select>
+                        <p id="laybuyNote" style="font-size: 0.82rem; color: rgba(36, 33, 31, 0.7); margin-top: 6px;">50% deposit reserves your unit; remaining balance is settled before dispatch.</p>
+                    </div>
+
+                    <button id="yocoPayBtn" type="button" class="btn-primary" style="border: none; cursor: pointer; width: 100%; margin-top: 6px;">Pay with Yoco</button>
+                    <a id="whatsappOrderLink" href="https://wa.me/27732929543" target="_blank" class="btn-secondary" style="text-align: center;">Order / Ask via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Bodiedhair.sa</h3>
+                <p>Luxury hair, signature layers and soft, voluminous curls.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Visit &amp; Contact</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 453 Lilian Ngoyi Road</p>
+                <p><i class="fa-solid fa-phone"></i> 073 292 9543 (WhatsApp &amp; Calls)</p>
+                <p><i class="fa-brands fa-instagram"></i> Instagram: <a href="https://www.instagram.com/bodiedhair.sa" target="_blank" class="footer-link">@bodiedhair.sa</a></p>
+                <p><i class="fa-brands fa-tiktok"></i> TikTok: <a href="https://www.tiktok.com/@bodiedhair.sa" target="_blank" class="footer-link">@bodiedhair.sa</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Hours</h4>
+                <p>Tuesday – Saturday: 08:30 – 16:30</p>
+                <p>Sunday – Monday: Closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bodiedhair.sa. All rights reserved.</p>
+            <p class="developer-credit">Powered and designed by <a href="https://designedbymamello.co.za" target="_blank">Mamello</a></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/27732929543" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="Scroll to top">&uarr;</button>
+
+    <script src="products-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const wigId = Number(params.get('id')) || 1;
+        const wig = WIG_PRODUCTS.find(item => item.id === wigId) || WIG_PRODUCTS[0];
+
+        document.title = `${wig.name} | Bodiedhair.sa`;
+        document.getElementById('hairTypeBadge').textContent = wig.hairType;
+        document.getElementById('productTitle').textContent = wig.name;
+        document.getElementById('productDescription').textContent = wig.description;
+
+        const mainImg = document.getElementById('mainProductImg');
+        const thumbStrip = document.getElementById('thumbStrip');
+        mainImg.src = wig.images[0];
+        mainImg.alt = wig.name;
+
+        wig.images.forEach((imgSrc, idx) => {
+            const thumb = document.createElement('img');
+            thumb.src = imgSrc;
+            thumb.alt = `${wig.name} photo ${idx + 1}`;
+            thumb.style.cssText = `width: 76px; height: 76px; object-fit: cover; object-position: top center; border-radius: 8px; cursor: pointer; border: 2px solid ${idx === 0 ? 'var(--soft-black)' : 'transparent'};`;
+            thumb.addEventListener('click', () => {
+                mainImg.src = imgSrc;
+                Array.from(thumbStrip.children).forEach(el => el.style.borderColor = 'transparent');
+                thumb.style.borderColor = 'var(--soft-black)';
+            });
+            thumbStrip.appendChild(thumb);
+        });
+
+        const videoContainer = document.getElementById('videoContainer');
+        const clips = wig.videos || (wig.video ? [wig.video] : []);
+        if (clips.length > 0) {
+            videoContainer.innerHTML = clips.map((clipSrc, idx) => `
+                <div style="margin-bottom: 12px; background: var(--white); padding: 10px; border-radius: 10px; border: 1px solid rgba(195, 170, 145, 0.25);">
+                    <p style="font-size: 0.82rem; margin-bottom: 6px; font-weight: 500;">Showcase Clip ${idx + 1} (1x speed)</p>
+                    <video controls playsinline preload="metadata" style="width: 100%; max-height: 280px; border-radius: 8px; object-fit: cover;" onloadstart="this.playbackRate = 1.0;">
+                        <source src="${clipSrc}" type="video/mp4">
+                    </video>
+                </div>
+            `).join('');
+        }
+
+        const tierSelect = document.getElementById('tierSelect');
+        wig.laceOptions.forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt.price;
+            option.dataset.label = opt.label;
+            option.textContent = `${opt.label} — R ${opt.price.toLocaleString()}`;
+            tierSelect.appendChild(option);
+        });
+
+        const partingSelect = document.getElementById('partingSelect');
+        wig.parting.forEach(p => {
+            const option = document.createElement('option');
+            option.value = p;
+            option.textContent = p;
+            partingSelect.appendChild(option);
+        });
+
+        const sizeSelect = document.getElementById('sizeSelect');
+        wig.sizes.forEach(s => {
+            const option = document.createElement('option');
+            option.value = s;
+            option.textContent = `Size ${s}`;
+            sizeSelect.appendChild(option);
+        });
+
+        function updateProductPricing() {
+            const fullPrice = Number(tierSelect.value) || 0;
+            const isLaybuy = document.getElementById('paymentOption').value === 'laybuy';
+            const charge = calculateYocoCharge(fullPrice, isLaybuy);
+
+            document.getElementById('displayPrice').textContent = isLaybuy
+                ? `R ${charge.rands.toLocaleString()} Today (50% of R ${fullPrice.toLocaleString()})`
+                : `R ${fullPrice.toLocaleString()}`;
+
+            const selectedTierLabel = tierSelect.options[tierSelect.selectedIndex]?.dataset.label || '';
+            const msg = encodeURIComponent(`Hi Bodiedhair.sa, I want to order ${wig.name} (${selectedTierLabel}, ${partingSelect.value}, Size ${sizeSelect.value}) via ${charge.label} (R ${charge.rands.toLocaleString()}).`);
+            document.getElementById('whatsappOrderLink').href = `https://wa.me/27732929543?text=${msg}`;
+        }
+
+        document.getElementById('yocoPayBtn').addEventListener('click', () => {
+            const fullPrice = Number(tierSelect.value) || 0;
+            const isLaybuy = document.getElementById('paymentOption').value === 'laybuy';
+            const charge = calculateYocoCharge(fullPrice, isLaybuy);
+            const selectedTierLabel = tierSelect.options[tierSelect.selectedIndex]?.dataset.label || '';
+            const desc = `${wig.name} - ${selectedTierLabel} - ${partingSelect.value} - Size ${sizeSelect.value} (${charge.label})`;
+            openYocoCheckout(charge.cents, desc);
+        });
+
+        updateProductPricing();
+    </script>
+</body>
+</html>

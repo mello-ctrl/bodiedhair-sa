@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Bodiedhair.sa</title>
+    <link rel="icon" type="image/jpeg" href="images/Bodiedhair.sa logo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="images/Bodiedhair.sa logo.jpeg" alt="Bodiedhair.sa Logo" class="nav-logo-small">
+            </a>
+        </div>
+        <div class="header-right-actions">
+            <!-- Book button removed from header per request -->
+        </div>
+    </header>
+
+    <!-- Side Menu -->
+    <nav class="side-menu" id="sideMenu">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Shop Wigs</a></li>
+            <li><a href="booking.html" class="active">Book Appointment</a></li>
+            <li><a href="returns.html">Returns & Exchanges</a></li>
+            <li><a href="privacy.html">Privacy & Terms</a></li>
+        </ul>
+    </nav>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Booking Page Content (Cover Photo First, Followed by Info & Booking) -->
+    <main style="max-width: 900px; margin: 0 auto; padding: 160px 40px 100px 40px;">
+        
+        <!-- Cover Photo First -->
+        <div style="width: 100%; height: 500px; border-radius: 12px; overflow: hidden; margin-bottom: 50px; box-shadow: 0 15px 35px rgba(36, 33, 31, 0.12); border: 1px solid rgba(195, 170, 145, 0.2);">
+            <img src="images/Book appointment cover photo.jpeg" alt="BodiedHair Clients Session" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+        <!-- Information & Booking Actions Following After -->
+        <div style="text-align: center; color: var(--soft-black);">
+            <span class="section-subtitle" style="display: block; margin-bottom: 10px;">Secure Your Chair</span>
+            <h1 class="page-title" style="font-size: 2.8rem; margin-bottom: 20px;">Book Your Appointment</h1>
+            <p style="font-size: 1.1rem; font-weight: 300; max-width: 700px; margin: 0 auto 35px auto; line-height: 1.8;">
+                Experience professional luxury wig installs, custom revamps, and precision styling at our studio.
+            </p>
+            
+            <div style="background: var(--white); padding: 35px; border-radius: 12px; border: 1px solid rgba(195, 170, 145, 0.2); max-width: 600px; margin: 0 auto 35px auto; text-align: left; display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: flex; align-items: center; gap: 15px; font-size: 1.05rem; font-weight: 300;">
+                    <i class="fa-solid fa-location-dot" style="color: var(--taupe-accent); width: 20px; text-align: center;"></i>
+                    <span><strong>Studio Location:</strong> 453 Lilian Ngoyi Road</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px; font-size: 1.05rem; font-weight: 300;">
+                    <i class="fa-solid fa-clock" style="color: var(--taupe-accent); width: 20px; text-align: center;"></i>
+                    <span><strong>Operating Hours:</strong> Tuesday – Saturday (08:30 – 16:30)</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <a href="https://book.heygoldie.com/BodiedHair" target="_blank" class="btn-primary" style="display: inline-block; padding: 16px 40px; font-size: 1rem;">Book via HeyGoldie</a>
+            </div>
+            
+            <p style="font-size: 0.95rem; font-weight: 300;">
+                Have questions about a custom booking? <a href="https://wa.me/27732929543" target="_blank" style="color: var(--soft-black); text-decoration: underline; font-weight: 500;">Chat with us on WhatsApp</a>
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Bodiedhair.sa</h3>
+                <p>Luxury hair, signature layers and soft, voluminous curls.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Visit & Contact</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 453 Lilian Ngoyi Road</p>
+                <p><i class="fa-solid fa-phone"></i> 073 292 9543 (WhatsApp & Calls)</p>
+                <p><i class="fa-brands fa-instagram"></i> Instagram: <a href="https://www.instagram.com/bodiedhair.sa" target="_blank" class="footer-link">@bodiedhair.sa</a></p>
+                <p><i class="fa-brands fa-tiktok"></i> TikTok: <a href="https://www.tiktok.com/@bodiedhair.sa" target="_blank" class="footer-link">@bodiedhair.sa</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Hours</h4>
+                <p>Tuesday – Saturday: 08:30 – 16:30</p>
+                <p>Sunday – Monday: Closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bodiedhair.sa. All rights reserved.</p>
+            <p class="developer-credit">Powered and designed by <a href="https://designedbymamello.co.za" target="_blank">Mamello</a></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/27732929543" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="Scroll to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

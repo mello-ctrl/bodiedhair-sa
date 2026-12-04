@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Wigs | Bodiedhair.sa</title>
+    <link rel="icon" type="image/jpeg" href="images/Bodiedhair.sa logo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="images/Bodiedhair.sa logo.jpeg" alt="Bodiedhair.sa Logo" class="nav-logo-small">
+            </a>
+        </div>
+        <div class="header-right-actions">
+            <button class="search-icon-btn" aria-label="Search" style="background: none; border: 1px solid var(--soft-black); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--soft-black);">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Side Menu -->
+    <nav class="side-menu" id="sideMenu">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html" class="active">Shop Wigs</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="returns.html">Returns &amp; Exchanges</a></li>
+            <li><a href="privacy.html">Privacy &amp; Terms</a></li>
+        </ul>
+    </nav>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Shop Catalog Section -->
+    <main class="shop-page-fix" style="max-width: 1200px; margin: 0 auto; padding: 160px 40px 80px 40px;">
+        <div class="shop-header-area">
+            <span class="section-subtitle">Luxury Collection</span>
+            <h1 class="page-title" style="font-size: 2.8rem;">Shop Signature Wigs</h1>
+            <p class="shop-intro">Handcrafted, customised units with instant Yoco checkout and flexible 50% laybuy deposit options on eligible units.</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- 1. MUSE BOB -->
+            <div class="product-card" onclick="window.location.href='product.html?id=1'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/muse-bob-1.jpeg" alt="Muse Bob" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Muse Bob</h3>
+                        <p class="product-desc">10" Raw Vietnamese hair with 13x4 lace (HD or transparent). Sizes S, M, L.</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 3,800</span><a href="product.html?id=1" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+
+            <!-- 2. Glueless MUSE BOB -->
+            <div class="product-card" onclick="window.location.href='product.html?id=2'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/glueless-muse-bob-1.jpeg" alt="Glueless Muse Bob" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Glueless Muse Bob</h3>
+                        <p class="product-desc">10" Vietnamese hair with 5x5 transparent lace. Sizes S, M, L.</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 3,600</span><a href="product.html?id=2" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+
+            <!-- 3. UBUHLE -->
+            <div class="product-card" onclick="window.location.href='product.html?id=3'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/ubuhle-1.jpeg" alt="Ubuhle" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Ubuhle</h3>
+                        <p class="product-desc">3x 12" Raw Vietnamese bundles with 5x5 HD lace, slightly layered in front. Customised.</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 4,900</span><a href="product.html?id=3" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+
+            <!-- 4. UBUHLE BLOWOUT -->
+            <div class="product-card" onclick="window.location.href='product.html?id=4'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/ubuhle-blowout-2.jpeg" alt="Ubuhle Blowout" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Ubuhle Blowout</h3>
+                        <p class="product-desc">3x 12" Raw Vietnamese bundles with 5x5 HD lace, slightly layered throughout, layered &amp; curled.</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 4,900</span><a href="product.html?id=4" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+
+            <!-- 5. COCO -->
+            <div class="product-card" onclick="window.location.href='product.html?id=5'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/coco-1.jpeg" alt="Coco" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Coco</h3>
+                        <p class="product-desc">3x 18" Burmese virgin bundles with HD lace (5x5 or 6x6), layered &amp; curled. Customised.</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 5,700</span><a href="product.html?id=5" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+
+            <!-- 6. Power BOB -->
+            <div class="product-card" onclick="window.location.href='product.html?id=6'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/power-bob-1.jpeg" alt="Power Bob" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Power Bob</h3>
+                        <p class="product-desc">2 double-drawn Raw Vietnamese bundles with HD lace (5x5 or 13x4). Lengths 8", 10", 12".</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 2,900</span><a href="product.html?id=6" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+
+            <!-- 7. Signature Wig -->
+            <div class="product-card" onclick="window.location.href='product.html?id=7'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/signature-wig-1.jpeg" alt="Signature Wig" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Signature Wig</h3>
+                        <p class="product-desc">3x 16" Burmese virgin bundles with 5x5 HD lace, slightly layered throughout, layered &amp; curled.</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 4,500</span><a href="product.html?id=7" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+
+            <!-- 8. BODIED SLEEK -->
+            <div class="product-card" onclick="window.location.href='product.html?id=8'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/bodied-sleek-1.jpeg" alt="Bodied Sleek" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Bodied Sleek</h3>
+                        <p class="product-desc">3 full Burmese virgin bundles with 13x4 HD lace, no part. Customised. Sizes S, M, L.</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 4,900</span><a href="product.html?id=8" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+
+            <!-- 9. WATERWAVE -->
+            <div class="product-card" onclick="window.location.href='product.html?id=9'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/waterwave-1.jpeg" alt="Waterwave" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Waterwave</h3>
+                        <p class="product-desc">3 full Burmese waterwave virgin bundles with 13x4 or 5x5 lace (HD or transparent), no part.</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 4,300</span><a href="product.html?id=9" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+
+            <!-- 10. NOBUHLE -->
+            <div class="product-card" onclick="window.location.href='product.html?id=10'" style="cursor: pointer;">
+                <div class="product-img-wrapper"><img src="images/nobuhle-1.jpeg" alt="Nobuhle" class="product-img"></div>
+                <div class="product-details">
+                    <div>
+                        <h3 class="product-name">Nobuhle</h3>
+                        <p class="product-desc">3x 18" Virgin hair bundles with 5x5 HD lace, slightly layered in front. Customised.</p>
+                    </div>
+                    <div class="product-price-row"><span class="product-price">R 5,800</span><a href="product.html?id=10" class="btn-primary add-to-cart-btn">View &amp; Buy</a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivery & Refund FAQ Section -->
+        <div style="margin-top: 80px; background: var(--white); padding: 50px; border-radius: 12px; border: 1px solid rgba(195, 170, 145, 0.2); color: var(--soft-black);">
+            <div style="margin-bottom: 40px;">
+                <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 15px; color: var(--soft-black);">Delivery Information</h2>
+                <ul style="list-style-type: disc; padding-left: 20px; line-height: 1.8; font-weight: 300;">
+                    <li>Hair in stock will be shipped out in 5-7 days. Preorders take 14-21 working days.</li>
+                    <li>We deliver nationwide in South Africa.</li>
+                    <li>Delivery times may vary depending on your location and courier partner.</li>
+                    <li>You’ll receive tracking details once your order has been dispatched.</li>
+                    <li><strong>BODIEDHAIR</strong> is not responsible for delays caused by courier services, weather, or incorrect delivery details.</li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 15px; color: var(--soft-black);">Refund Policy FAQ</h2>
+                <div style="margin-bottom: 20px; font-weight: 300; line-height: 1.8;">
+                    <p><strong>Q: May I exchange / get a refund for my order?</strong></p>
+                    <p style="margin-top: 5px;"><strong>A:</strong> We are more than happy to accommodate exchanges and refunds of hair extensions that are in the original packaging condition (resell-able condition) as it was when shipped from us, meaning it cannot be combed, washed, brushed, cut, worn, colored or altered in any way (Original ties must remain intact as received, <strong>LACE MUST NOT BE CUT</strong>). Exchanges may be done within the 14 days of receiving your order.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Bodiedhair.sa</h3>
+                <p>Luxury hair, signature layers and soft, voluminous curls.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Visit &amp; Contact</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 453 Lilian Ngoyi Road</p>
+                <p><i class="fa-solid fa-phone"></i> 073 292 9543 (WhatsApp &amp; Calls)</p>
+                <p><i class="fa-brands fa-instagram"></i> Instagram: <a href="https://www.instagram.com/bodiedhair.sa" target="_blank" class="footer-link">@bodiedhair.sa</a></p>
+                <p><i class="fa-brands fa-tiktok"></i> TikTok: <a href="https://www.tiktok.com/@bodiedhair.sa" target="_blank" class="footer-link">@bodiedhair.sa</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Hours</h4>
+                <p>Tuesday – Saturday: 08:30 – 16:30</p>
+                <p>Sunday – Monday: Closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bodiedhair.sa. All rights reserved.</p>
+            <p class="developer-credit">Powered and designed by <a href="https://designedbymamello.co.za" target="_blank">Mamello</a></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/27732929543" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="Scroll to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

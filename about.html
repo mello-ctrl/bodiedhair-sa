@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Bodiedhair.sa</title>
+    <link rel="icon" type="image/jpeg" href="images/Bodiedhair.sa logo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="images/Bodiedhair.sa logo.jpeg" alt="Bodiedhair.sa Logo" class="nav-logo-small">
+            </a>
+        </div>
+        <div class="header-right-actions">
+            <a href="https://book.heygoldie.com/BodiedHair" target="_blank" class="nav-book-btn">Book</a>
+        </div>
+    </header>
+
+    <!-- Side Menu -->
+    <nav class="side-menu" id="sideMenu">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About Us</a></li>
+            <li><a href="shop.html">Shop Wigs</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="returns.html">Returns & Exchanges</a></li>
+            <li><a href="privacy.html">Privacy & Terms</a></li>
+        </ul>
+    </nav>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- About Content Section (Image First, Followed by Caption) -->
+    <main style="max-width: 900px; margin: 0 auto; padding: 160px 40px 100px 40px;">
+        
+        <!-- Cover Photo First -->
+        <div style="width: 100%; height: 450px; border-radius: 12px; overflow: hidden; margin-bottom: 50px; box-shadow: 0 15px 35px rgba(36, 33, 31, 0.12); border: 1px solid rgba(195, 170, 145, 0.2);">
+            <img src="images/About us cover photo.jpeg" alt="BodiedHair Studio Display" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+        <!-- Official Caption & Wording -->
+        <div style="text-align: left; color: var(--soft-black); line-height: 1.8;">
+            <span class="section-subtitle" style="display: block; margin-bottom: 10px;">Our Story</span>
+            <h1 class="page-title" style="font-size: 2.8rem; margin-bottom: 30px;">About BodiedHair</h1>
+
+            <p style="font-size: 1.2rem; font-style: italic; color: var(--taupe-accent); margin-bottom: 25px; font-family: 'Cormorant Garamond', serif;">At BodiedHair, we believe beautiful hair should feel effortless.</p>
+            
+            <p style="font-size: 1.05rem; font-weight: 300; margin-bottom: 20px;">We are a hair salon and curated hair destination dedicated to helping women look and feel their most confident. From professionally styled layers and soft, bouncy curls to luxurious hair pieces selected for their quality and versatility, everything we do is centred around elevated, timeless beauty.</p>
+            
+            <p style="font-size: 1.05rem; font-weight: 300; margin-bottom: 20px;">We love hair with movement, volume and dimension — the kind of hair that looks polished without trying too hard. Our signature aesthetic is feminine, soft and effortlessly chic, created for women who appreciate the little details that make a look feel exceptional.</p>
+            
+            <p style="font-size: 1.05rem; font-weight: 300; margin-bottom: 30px;">Whether you're visiting our salon for your next transformation or shopping for your next favourite hair piece, BodiedHair is here to help you achieve a look that feels beautifully, unmistakably you.</p>
+
+            <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--soft-black); margin-top: 40px;">Your hair, elevated.</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Bodiedhair.sa</h3>
+                <p>Luxury hair, signature layers and soft, voluminous curls.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Visit & Contact</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 453 Lilian Ngoyi Road</p>
+                <p><i class="fa-solid fa-phone"></i> 073 292 9543 (WhatsApp & Calls)</p>
+                <p><i class="fa-brands fa-instagram"></i> Instagram: <a href="https://www.instagram.com/bodiedhair.sa" target="_blank" class="footer-link">@bodiedhair.sa</a></p>
+                <p><i class="fa-brands fa-tiktok"></i> TikTok: <a href="https://www.tiktok.com/@bodiedhair.sa" target="_blank" class="footer-link">@bodiedhair.sa</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Hours</h4>
+                <p>Tuesday – Saturday: 08:30 – 16:30</p>
+                <p>Sunday – Monday: Closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bodiedhair.sa. All rights reserved.</p>
+            <p class="developer-credit">Powered and designed by <a href="https://designedbymamello.co.za" target="_blank">Mamello</a></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/27732929543" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="Scroll to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
