@@ -15,7 +15,16 @@ exports.handler = async function (event) {
     }
 
     try {
-        const { amountInCents, description, customerName, customerEmail } = JSON.parse(event.body || "{}");
+        const {
+            amountInCents,
+            description,
+            customerName,
+            customerEmail,
+            customerPhone,
+            deliveryMethod,
+            shippingAddress
+        } = JSON.parse(event.body || "{}");
+
         const cents = Number(amountInCents);
 
         if (!cents || cents < 200) {
@@ -25,7 +34,7 @@ exports.handler = async function (event) {
             };
         }
 
-        const origin = event.headers.origin || "https://bodiedhairsa.netlify.app";
+        const origin = event.headers.origin || "https://bodiedhairsa.co.za";
 
         const response = await fetch("https://payments.yoco.com/api/checkouts", {
             method: "POST",
@@ -42,7 +51,10 @@ exports.handler = async function (event) {
                 metadata: {
                     product: description || "Bodiedhair.sa Wig Order",
                     customerName: customerName || "",
-                    customerEmail: customerEmail || ""
+                    customerEmail: customerEmail || "",
+                    customerPhone: customerPhone || "",
+                    deliveryMethod: deliveryMethod || "",
+                    shippingAddress: shippingAddress || ""
                 }
             })
         });

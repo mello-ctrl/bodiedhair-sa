@@ -45,10 +45,13 @@
             <a href="index.html" style="text-decoration: none; color: var(--soft-black); font-size: 0.9rem;">&larr; Back to Shop Wigs</a>
         </div>
 
+        <div id="paymentStatusBanner" style="display: none; margin-bottom: 24px; padding: 16px 20px; border-radius: 10px; border: 1px solid var(--taupe-accent); background: var(--white); color: var(--soft-black);"></div>
+
         <div id="productContainer" style="display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start;">
             <!-- Gallery / Media Column -->
             <div style="flex: 1; min-width: 280px; max-width: 520px;">
-                <div style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(195, 170, 145, 0.25); background: var(--white); margin-bottom: 14px;">
+                <div style="position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(195, 170, 145, 0.25); background: var(--white); margin-bottom: 14px;">
+                    <span class="preorder-badge">Pre order</span>
                     <img id="mainProductImg" src="" alt="" style="width: 100%; height: 440px; object-fit: cover; object-position: top center; display: block;">
                 </div>
                 <div id="thumbStrip" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;"></div>
@@ -59,7 +62,8 @@
             <div style="flex: 1; min-width: 280px;">
                 <span id="hairTypeBadge" class="section-subtitle"></span>
                 <h1 id="productTitle" class="page-title" style="font-size: 2.6rem; margin: 6px 0 12px 0;"></h1>
-                <p id="displayPrice" style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--soft-black); margin-bottom: 16px;"></p>
+                <p id="displayPrice" style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--soft-black); margin-bottom: 6px;"></p>
+                <p id="priceBreakdown" style="font-size: 0.85rem; color: rgba(36, 33, 31, 0.72); margin-bottom: 16px;"></p>
                 <p id="productDescription" style="font-size: 0.98rem; color: rgba(36, 33, 31, 0.85); margin-bottom: 24px;"></p>
 
                 <div style="display: grid; gap: 16px; max-width: 460px;">
@@ -79,6 +83,29 @@
                     </div>
 
                     <div>
+                        <label for="deliveryOption" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">Delivery or Collection:</label>
+                        <select id="deliveryOption" onchange="toggleShippingFields(); updateProductPricing();" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--taupe-accent); background: var(--white); font-size: 0.95rem;">
+                            <option value="shipping">Courier Shipping (+R 150)</option>
+                            <option value="collection">Collection — 453 Lilian Ngoyi Road (R 0)</option>
+                        </select>
+                    </div>
+
+                    <div id="shippingDetailsBox" style="background: var(--white); padding: 14px; border-radius: 8px; border: 1px solid rgba(195, 170, 145, 0.35);">
+                        <label for="shippingAddress" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">Shipping Address (Street, Suburb, City, Postal Code) <span style="color: #9e2a2b;">*</span></label>
+                        <textarea id="shippingAddress" rows="3" placeholder="Enter full delivery address for courier shipping..." style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--taupe-accent); background: var(--bg-ivory); font-size: 0.92rem; font-family: inherit;"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="customerEmail" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">Email Address <span style="color: #9e2a2b;">*</span></label>
+                        <input type="email" id="customerEmail" required placeholder="you@example.com" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--taupe-accent); background: var(--white); font-size: 0.95rem;">
+                    </div>
+
+                    <div>
+                        <label for="customerPhone" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">Phone Number (WhatsApp / Mobile) <span style="color: #9e2a2b;">*</span></label>
+                        <input type="tel" id="customerPhone" required placeholder="e.g. 073 292 9543" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--taupe-accent); background: var(--white); font-size: 0.95rem;">
+                    </div>
+
+                    <div>
                         <label for="paymentOption" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">Payment Option (Yoco):</label>
                         <select id="paymentOption" onchange="updateProductPricing()" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--taupe-accent); background: var(--white); font-size: 0.95rem;">
                             <option value="full">Pay Full Amount (100%)</option>
@@ -87,7 +114,9 @@
                         <p id="laybuyNote" style="font-size: 0.82rem; color: rgba(36, 33, 31, 0.7); margin-top: 6px;">50% deposit reserves your unit; remaining balance is settled before dispatch.</p>
                     </div>
 
-                    <button id="yocoPayBtn" type="button" class="btn-primary" style="border: none; cursor: pointer; width: 100%; margin-top: 6px;">Pay with Yoco</button>
+                    <p id="checkoutError" style="display: none; color: #9e2a2b; font-size: 0.88rem; font-weight: 500;"></p>
+
+                    <button id="yocoPayBtn" type="button" class="btn-primary" style="border: none; cursor: pointer; width: 100%; margin-top: 4px;">Pay with Yoco</button>
                     <a id="whatsappOrderLink" href="https://wa.me/27732929543" target="_blank" class="btn-secondary" style="text-align: center;">Order / Ask via WhatsApp</a>
                 </div>
             </div>
@@ -120,11 +149,13 @@
     </footer>
 
     <a href="https://wa.me/27732929543" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-    <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="Scroll to top">&uarr;</button>
 
     <script src="products-data.js"></script>
     <script src="script.js"></script>
     <script>
+        const SHIPPING_FEE_RANDS = 150;
+        const OWNER_EMAIL = "Thembelihlensimbi@gmail.com";
+
         const params = new URLSearchParams(window.location.search);
         const wigId = Number(params.get('id')) || 1;
         const wig = WIG_PRODUCTS.find(item => item.id === wigId) || WIG_PRODUCTS[0];
@@ -142,7 +173,7 @@
         wig.images.forEach((imgSrc, idx) => {
             const thumb = document.createElement('img');
             thumb.src = imgSrc;
-            thumb.alt = `${wig.name} photo ${idx + 1}`;
+            thumb.alt = `${wig.name} photo${idx + 1}`;
             thumb.style.cssText = `width: 76px; height: 76px; object-fit: cover; object-position: top center; border-radius: 8px; cursor: pointer; border: 2px solid ${idx === 0 ? 'var(--soft-black)' : 'transparent'};`;
             thumb.addEventListener('click', () => {
                 mainImg.src = imgSrc;
@@ -170,50 +201,159 @@
             const option = document.createElement('option');
             option.value = opt.price;
             option.dataset.label = opt.label;
-            option.textContent = `${opt.label} — R ${opt.price.toLocaleString()}`;
-            tierSelect.appendChild(option);
-        });
-
-        const partingSelect = document.getElementById('partingSelect');
-        wig.parting.forEach(p => {
-            const option = document.createElement('option');
-            option.value = p;
-            option.textContent = p;
-            partingSelect.appendChild(option);
-        });
-
-        const sizeSelect = document.getElementById('sizeSelect');
-        wig.sizes.forEach(s => {
-            const option = document.createElement('option');
-            option.value = s;
-            option.textContent = `Size ${s}`;
+            option.textContent = `${opt.label} — R ${opt.price.toLocaleString()}`; tierSelect.appendChild(option); });  const partingSelect = document.getElementById('partingSelect'); wig.parting.forEach(p => { const option = document.createElement('option'); option.value = p; option.textContent = p; partingSelect.appendChild(option); });  const sizeSelect = document.getElementById('sizeSelect'); wig.sizes.forEach(s => { const option = document.createElement('option'); option.value = s; option.textContent = `Size ${s}`;
             sizeSelect.appendChild(option);
         });
 
-        function updateProductPricing() {
-            const fullPrice = Number(tierSelect.value) || 0;
+        function toggleShippingFields() {
+            const isShipping = document.getElementById('deliveryOption').value === 'shipping';
+            document.getElementById('shippingDetailsBox').style.display = isShipping ? 'block' : 'none';
+        }
+
+        function getOrderTotals() {
+            const wigPrice = Number(tierSelect.value) || 0;
+            const isShipping = document.getElementById('deliveryOption').value === 'shipping';
+            const shippingCost = isShipping ? SHIPPING_FEE_RANDS : 0;
+            const subtotalWithDelivery = wigPrice + shippingCost;
             const isLaybuy = document.getElementById('paymentOption').value === 'laybuy';
-            const charge = calculateYocoCharge(fullPrice, isLaybuy);
+            const charge = calculateYocoCharge(subtotalWithDelivery, isLaybuy);
+
+            return {
+                wigPrice,
+                isShipping,
+                shippingCost,
+                subtotalWithDelivery,
+                isLaybuy,
+                charge
+            };
+        }
+
+        function updateProductPricing() {
+            const { wigPrice, isShipping, shippingCost, subtotalWithDelivery, isLaybuy, charge } = getOrderTotals();
 
             document.getElementById('displayPrice').textContent = isLaybuy
-                ? `R ${charge.rands.toLocaleString()} Today (50% of R ${fullPrice.toLocaleString()})`
-                : `R ${fullPrice.toLocaleString()}`;
+                ? `R ${charge.rands.toLocaleString()} Today (50\% of R${subtotalWithDelivery.toLocaleString()})`
+                : `R ${charge.rands.toLocaleString()}`;  document.getElementById('priceBreakdown').textContent = isShipping ? `Wig: R ${wigPrice.toLocaleString()} + Courier Shipping: R ${shippingCost} = R${subtotalWithDelivery.toLocaleString()} total`
+                : `Wig: R ${wigPrice.toLocaleString()} + Collection (453 Lilian Ngoyi Rd): R 0 = R${subtotalWithDelivery.toLocaleString()} total`;
 
             const selectedTierLabel = tierSelect.options[tierSelect.selectedIndex]?.dataset.label || '';
-            const msg = encodeURIComponent(`Hi Bodiedhair.sa, I want to order ${wig.name} (${selectedTierLabel}, ${partingSelect.value}, Size ${sizeSelect.value}) via ${charge.label} (R ${charge.rands.toLocaleString()}).`);
-            document.getElementById('whatsappOrderLink').href = `https://wa.me/27732929543?text=${msg}`;
+            const deliveryText = isShipping ? 'Courier Shipping (+R150)' : 'Collection (R0)';
+            const msg = encodeURIComponent(`Hi Bodiedhair.sa, I want to order ${wig.name} (${selectedTierLabel}, ${partingSelect.value}, Size${sizeSelect.value}) via ${deliveryText} —${charge.label}: R ${charge.rands.toLocaleString()}.`); document.getElementById('whatsappOrderLink').href = `https://wa.me/27732929543?text=${msg}`;
+        }
+
+        function showCheckoutError(message) {
+            const errEl = document.getElementById('checkoutError');
+            errEl.textContent = message;
+            errEl.style.display = 'block';
+        }
+
+        function clearCheckoutError() {
+            const errEl = document.getElementById('checkoutError');
+            errEl.textContent = '';
+            errEl.style.display = 'none';
         }
 
         document.getElementById('yocoPayBtn').addEventListener('click', () => {
-            const fullPrice = Number(tierSelect.value) || 0;
-            const isLaybuy = document.getElementById('paymentOption').value === 'laybuy';
-            const charge = calculateYocoCharge(fullPrice, isLaybuy);
+            clearCheckoutError();
+
+            const email = document.getElementById('customerEmail').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('shippingAddress').value.trim();
+            const { isShipping, charge, subtotalWithDelivery } = getOrderTotals();
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                showCheckoutError("Please enter a valid email address before making payment.");
+                document.getElementById('customerEmail').focus();
+                return;
+            }
+
+            const digitsOnlyPhone = phone.replace(/\D/g, '');
+            if (!phone || digitsOnlyPhone.length < 9) {
+                showCheckoutError("Please enter a valid phone number before making payment.");
+                document.getElementById('customerPhone').focus();
+                return;
+            }
+
+            if (isShipping && !address) {
+                showCheckoutError("Please enter your shipping address for courier delivery.");
+                document.getElementById('shippingAddress').focus();
+                return;
+            }
+
             const selectedTierLabel = tierSelect.options[tierSelect.selectedIndex]?.dataset.label || '';
-            const desc = `${wig.name} - ${selectedTierLabel} - ${partingSelect.value} - Size ${sizeSelect.value} (${charge.label})`;
-            openYocoCheckout(charge.cents, desc);
+            const deliveryLabel = isShipping ? `Courier Shipping (R150) - Address: ${address}` : 'Collection (R0)';
+            const desc = `${wig.name} -${selectedTierLabel} - ${partingSelect.value} - Size${sizeSelect.value} | ${deliveryLabel} \vert{}${charge.label}`;
+
+            try {
+                sessionStorage.setItem('bodiedhairPendingOrder', JSON.stringify({
+                    product: `${wig.name} (${selectedTierLabel}, ${partingSelect.value}, Size${sizeSelect.value})`,
+                    deliveryMethod: isShipping ? 'Courier Shipping (+R150)' : 'Collection (R0)',
+                    shippingAddress: isShipping ? address : 'Collection at 453 Lilian Ngoyi Road',
+                    customerEmail: email,
+                    customerPhone: phone,
+                    paymentPlan: charge.label,
+                    amountPaidNow: `R ${charge.rands.toLocaleString()}`, orderTotal: `R ${subtotalWithDelivery.toLocaleString()}`,
+                    ownerEmail: OWNER_EMAIL
+                }));
+            } catch (e) {}
+
+            openYocoCheckout(charge.cents, desc, {
+                customerEmail: email,
+                customerPhone: phone,
+                deliveryMethod: isShipping ? 'Courier Shipping (+R150)' : 'Collection (R0)',
+                shippingAddress: isShipping ? address : 'Collection'
+            });
         });
 
+        async function handleReturnFromYoco() {
+            const paymentStatus = params.get('payment');
+            const banner = document.getElementById('paymentStatusBanner');
+            if (!paymentStatus || !banner) return;
+
+            banner.style.display = 'block';
+
+            if (paymentStatus === 'cancelled' || paymentStatus === 'failed') {
+                banner.innerHTML = `<strong>Payment not completed:</strong> Your Yoco payment was ${paymentStatus}. You can review your details and try again below.`;
+                return;
+            }
+
+            if (paymentStatus === 'success') {
+                let pendingOrder = null;
+                try {
+                    const raw = sessionStorage.getItem('bodiedhairPendingOrder');
+                    if (raw) pendingOrder = JSON.parse(raw);
+                } catch (e) {}
+
+                if (!pendingOrder) {
+                    banner.innerHTML = `<strong>Payment received:</strong> Thank you for your order with Bodiedhair.sa. For order follow-ups, contact us on 073 292 9543.`;
+                    return;
+                }
+
+                banner.innerHTML = `<strong>Payment received:</strong> Sending order confirmation emails to you and ${OWNER_EMAIL}...`;
+
+                try {
+                    const res = await fetch('/.netlify/functions/send-order-confirmation', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(pendingOrder)
+                    });
+
+                    if (res.ok) {
+                        try { sessionStorage.removeItem('bodiedhairPendingOrder'); } catch (e) {}
+                        banner.innerHTML = `<strong>Order confirmed!</strong> Confirmation emails have been sent to <strong>${pendingOrder.customerEmail}</strong> and <strong>${OWNER_EMAIL}</strong>.`;
+                    } else {
+                        banner.innerHTML = `<strong>Payment received:</strong> Your order is in, though automatic email sending needs a quick check. Please WhatsApp <strong>073 292 9543</strong> with your details just in case.`;
+                    }
+                } catch (err) {
+                    banner.innerHTML = `<strong>Payment received:</strong> Please WhatsApp <strong>073 292 9543</strong> with your order details so we can confirm right away.`;
+                }
+            }
+        }
+
+        toggleShippingFields();
         updateProductPricing();
+        handleReturnFromYoco();
     </script>
 </body>
 </html>

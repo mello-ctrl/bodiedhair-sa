@@ -29,20 +29,11 @@ if (slides.length > 0) {
     setInterval(autoSlide, 2800);
 }
 
-// --- Scroll to Top & WhatsApp Footer Hide Functionality ---
-const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+// --- WhatsApp Footer Hide Functionality ---
 const whatsappFloat = document.querySelector('.whatsapp-float');
 const footer = document.querySelector('.site-footer');
 
 window.addEventListener('scroll', () => {
-    if (scrollToTopBtn) {
-        if (window.scrollY > 300) {
-            scrollToTopBtn.classList.add('show');
-        } else {
-            scrollToTopBtn.classList.remove('show');
-        }
-    }
-
     if (!footer || !whatsappFloat) return;
     const footerRect = footer.getBoundingClientRect();
     const windowHeight = window.innerHeight;
@@ -53,15 +44,6 @@ window.addEventListener('scroll', () => {
         whatsappFloat.classList.remove('hidden');
     }
 });
-
-if (scrollToTopBtn) {
-    scrollToTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-}
 
 // --- Interactive Search Bar Functionality ---
 document.addEventListener('DOMContentLoaded', () => {
@@ -150,14 +132,18 @@ function calculateYocoCharge(totalRands, isLaybuy) {
     };
 }
 
-async function openYocoCheckout(amountInCents, productName) {
+async function openYocoCheckout(amountInCents, productName, extraDetails = {}) {
     try {
         const res = await fetch("/.netlify/functions/create-yoco-checkout", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 amountInCents: amountInCents,
-                description: productName
+                description: productName,
+                customerEmail: extraDetails.customerEmail || "",
+                customerPhone: extraDetails.customerPhone || "",
+                deliveryMethod: extraDetails.deliveryMethod || "",
+                shippingAddress: extraDetails.shippingAddress || ""
             })
         });
 
